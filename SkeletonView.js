@@ -11,8 +11,6 @@ export default class SkeletonView extends ViewCore {
 	#boneObjects = new Map( );
 
 	constructor ( module ) {
-		console.log( `SkeletonView - constructor` );
-		
 		super( module );
 
 		this.add( this.#roots );
@@ -20,8 +18,6 @@ export default class SkeletonView extends ViewCore {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `SkeletonView - setCallbacks` );
-
 		this.module.setOnChange( this.module.commands.setBones,
 			( { bones } ) => this.#setBones( bones )
 		);
@@ -31,8 +27,6 @@ export default class SkeletonView extends ViewCore {
 	}
 
 	#setBones ( bonesData ) {
-		// console.log( `SkeletonView - #setBones` );
-
 		for ( const { UUID } of bonesData ) {
 			const boneObject =  new Bone( );
 			this.#boneObjects.set( UUID, boneObject );
@@ -60,8 +54,6 @@ export default class SkeletonView extends ViewCore {
 	}
 
 	#setTransforms ( transformsData ) {
-		// console.log( `SkeletonView - #setTransforms` );
-
 		let boneObject;
 		for ( const { UUID, transform } of transformsData ) {
 			boneObject = this.#boneObjects.get( UUID );

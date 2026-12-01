@@ -10,8 +10,6 @@ export default class PointLightView extends LightView {
 
 
 	constructor ( module ) {
-		// console.log( `PointLightView - constructor` );
-		
 		super( module );
 
 		this.#setDecay( module.decay );

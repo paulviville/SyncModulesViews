@@ -3,19 +3,10 @@ import { DRACOLoader } from "../../three/loaders/DRACOLoader.js";
 import { GLTFExporter } from "../../three/exporters/GLTFExporter.js";
 import { Vector3, Matrix4, Quaternion } from "../../three/three.module.js";
 import { SceneGraph } from "../../SyncModules/GLTFModule.js";
+import uuid from "../../SyncModules/Core/uuid.js";
 // import { SceneNode } from "../../SyncModules/GLTFModule.js";
 
 const DRACO_PATH = "../../three/loaders/DracoUtils/";
-
-function uuid( ) {
-  return crypto.randomUUID
-    ? crypto.randomUUID()
-    : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-        const r = Math.random() * 16 | 0;
-        const v = c === 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-      });
-}
 
 export default class GLTFImportController {
 	#module;
@@ -89,7 +80,6 @@ export default class GLTFImportController {
 				this.result = result;
 
 				this.#loader.parse( this.fileBuffer, " ", ( gltf ) => {
-					// console.log(gltf)
 					this.#parser = gltf.parser;
 					this.gltf = gltf;
 				} );
@@ -116,8 +106,6 @@ export default class GLTFImportController {
 
 
 	#readFile ( file ) {
-		console.log( "GLTFImportController - #readFile" );
-
 		this.#file = {
 			name: file.name,
 			type: file.type,
@@ -145,7 +133,6 @@ export default class GLTFImportController {
 
 	async #parseFileBuffer ( fileBuffer ) {
 		this.#loader.parse( fileBuffer, " ", ( gltf ) => {
-			// console.log(gltf)
 			this.#parser = gltf.parser;
 			this.#buildNodesMap( )
 			this.#buildSceneGraph( gltf.scenes[ 0 ] );

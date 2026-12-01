@@ -8,8 +8,6 @@ export default class LineView extends ViewCore {
 	#lineMesh;
 
 	constructor ( module ) {
-		console.log( `LineView - constructor` );
-
 		super( module );
 
 		const lineGeometry = new BufferGeometry( ).setFromPoints( [
@@ -25,15 +23,12 @@ export default class LineView extends ViewCore {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `LineView - setCallbacks` );
-
 		this.module.setOnChange( this.module.commands.updateLine,
 			( line ) => this.#updateLine( line )
 		);
 	}
 
 	#updateLine ( line ) {
-		// console.log( `LineView - #updateLine` );
 		const position = this.#lineMesh.geometry.attributes.position;
 		position.array.set( [ ...line.origin, ...line.end ] );
 		position.needsUpdate = true;

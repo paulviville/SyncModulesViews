@@ -10,8 +10,6 @@ export default class PrimitiveView extends TransformView {
 	#mesh = new Mesh( this.#geometry, this.#material );
 
 	constructor ( module ) {
-		// console.log( `PrimitiveView - constructor` );
-		
 		super( module );
 
 		this.#updatePrimitive( module.primitive );
@@ -20,8 +18,6 @@ export default class PrimitiveView extends TransformView {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `PrimitiveView - setCallbacks` );
-
 		super.setCallbacks( );
 		this.module.setOnChange( this.module.commands.updatePrimitive, 
 			( primitive ) => this.#updatePrimitive( primitive ) 
@@ -33,8 +29,6 @@ export default class PrimitiveView extends TransformView {
 	}
 
 	#updatePrimitive ( primitive ) {
-		// console.log( `PrimitiveView - #updatePrimitive` );
-
 		const primitiveTypes = this.module.primitiveTypes;
 		
 		switch ( primitive ) {
@@ -71,8 +65,6 @@ export default class PrimitiveView extends TransformView {
 	}
 
 	delete ( ) {
-		// console.log( `PrimitiveView - delete` );
-		
 		super.delete( );
 		this.#mesh.geometry.dispose( );
 		this.#mesh.material.dispose( );

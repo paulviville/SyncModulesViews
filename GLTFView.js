@@ -15,15 +15,11 @@ export default class GLTFView extends ViewCore {
 	#initFunc;
 
 	constructor ( module ) {
-		console.log( `GLTFView - constructor` );
-		
 		super( module );
 
 	}
 
 	setCallbacks ( ) {
-		console.log( `GLTFView - setCallbacks` );
-
 		this.module.setOnChange( this.module.commands.updateFile,
 			( file ) => this.#updateFile( file )
 		);

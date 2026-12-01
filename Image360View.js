@@ -9,8 +9,6 @@ export default class Image360View extends TransformView {
 	#sphereMesh;
 
 	constructor ( module ) {
-		console.log( `Image360View - constructor` );
-
 		super( module );
 
 		const sphereGeometry = new SphereGeometry( 10, 16, 16 );
@@ -22,8 +20,6 @@ export default class Image360View extends TransformView {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `Image360View - setCallbacks` );
-
 		super.setCallbacks( );
 		this.module.setOnChange( this.module.commands.setImage,
 			( { image } ) => this.#setImage( image )
@@ -31,8 +27,6 @@ export default class Image360View extends TransformView {
 	}
 
 	#setImage ( image ) {
-		// console.log( `Image360View - #setImage` );
-
 		if ( image === undefined ) 
 			return;
 

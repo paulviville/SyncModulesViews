@@ -10,8 +10,6 @@ export default class OPrimitiveView extends ObjectView {
 	#mesh = new Mesh( this.#geometry, this.#material );
 
 	constructor ( module ) {
-		// console.log( `PrimitiveView - constructor` );
-		
 		super( module );
 
 		this.#setPrimitive( module.primitive );
@@ -20,8 +18,6 @@ export default class OPrimitiveView extends ObjectView {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `PrimitiveView - setCallbacks` );
-
 		super.setCallbacks( );
 		this.module.setOnChange( this.module.commands.setPrimitive, 
 			( primitive ) => this.#setPrimitive( primitive ) 
@@ -33,8 +29,6 @@ export default class OPrimitiveView extends ObjectView {
 	}
 
 	#setPrimitive ( primitive ) {
-		// console.log( `PrimitiveView - #setPrimitive` );
-
 		const primitiveTypes = this.module.primitiveTypes;
 		
 		switch ( primitive ) {
@@ -71,8 +65,6 @@ export default class OPrimitiveView extends ObjectView {
 	}
 
 	delete ( ) {
-		// console.log( `PrimitiveView - delete` );
-		
 		super.delete( );
 		this.#mesh.geometry.dispose( );
 		this.#mesh.material.dispose( );

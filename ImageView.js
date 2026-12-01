@@ -9,8 +9,6 @@ export default class ImageView extends TransformView {
 	#quadMesh;
 
 	constructor ( module ) {
-		console.log( `ImageView - constructor` );
-
 		super( module );
 
 		const planeGeometry = new PlaneGeometry( 1, 1 );
@@ -22,8 +20,6 @@ export default class ImageView extends TransformView {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `ImageView - setCallbacks` );
-
 		super.setCallbacks( );
 		this.module.setOnChange( this.module.commands.setImage,
 			( { image } ) => this.#setImage( image )
@@ -31,8 +27,6 @@ export default class ImageView extends TransformView {
 	}
 
 	#setImage ( image ) {
-		// console.log( `ImageView - #setImage` );
-
 		if ( image === undefined ) 
 			return;
 

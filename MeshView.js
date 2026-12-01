@@ -10,7 +10,6 @@ export default class MeshView extends ObjectView {
 	#mesh;
 
 	constructor ( module ) {
-		console.log( "MeshView - constructor" );
 		super( module );
 
 	}

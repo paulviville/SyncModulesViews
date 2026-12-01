@@ -23,8 +23,6 @@ export default class SceneGraphController extends TransformControls {
 	}
 
 	setModule ( module = undefined ) {
-		console.log( `SceneGraphController - setModule` );
-
 		if ( module === undefined ) {
 			this.#module = undefined;
 			this.enabled = false;
@@ -61,8 +59,6 @@ export default class SceneGraphController extends TransformControls {
 	}
 
 	setTargetNode ( nodeUUID ) {
-		console.log( `SceneGraphController - setTargetNode` );
-
 		const transform = this.#module.nodeTransform( nodeUUID );
 		this.#dummy.position.fromArray( transform.translation );
 		this.#dummy.quaternion.fromArray( transform.rotation );

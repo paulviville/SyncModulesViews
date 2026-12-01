@@ -10,8 +10,6 @@ export default class TriggerView extends ViewCore {
 	#boxHelper = new Box3Helper( this.#box, 0xFFFF00 );
 
 	constructor ( module ) {
-		console.log( `TriggerView - constructor` );
-
 		super( module );
 
 		/// debug
@@ -20,19 +18,15 @@ export default class TriggerView extends ViewCore {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `TriggerView - setCallbacks` );
-
 		this.module.setOnChange( this.module.commands.trigger,
 			( ) => this.#trigger( )
 		);
 	}
 
 	#trigger ( ) {
-		// console.log( `TriggerView - triggered` );
 		this.#boxHelper.visible = true;
 		setTimeout( ( ) => {
 			this.#boxHelper.visible = false
-			// console.log("timeout")
 		}, 1000);
 	}
 }

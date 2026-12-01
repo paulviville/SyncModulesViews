@@ -22,7 +22,6 @@ export default class LightView extends TransformView {
 		if ( this.light )
 			this.light.intensity = intensity;
 		this.helper?.update( );
-		console.log( this.light?.intensity );
 	}
 
 	#setColor ( color ) {

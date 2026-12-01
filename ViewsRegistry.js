@@ -9,8 +9,6 @@ export default class ViewsRegistry extends ViewCore {
 	#views = new Map( ); /// ModuleUUID -> ModuleView
 
 	constructor ( module ) {
-		console.log( `ViewsRegistry - constructor` );
-		
 		super( module );
 
 		/// debug
@@ -19,8 +17,6 @@ export default class ViewsRegistry extends ViewCore {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `ViewsRegistry - setCallbacks` );
-
 		this.module.setOnChange( this.module.commands.addModule,
 			( moduleData ) => this.#addModuleView( moduleData ) 
 		);
@@ -34,8 +30,6 @@ export default class ViewsRegistry extends ViewCore {
 	}
 
 	#addModuleView ( moduleData ) {
-		console.log( `ViewsRegistry - #addModuleView` );
-
 		const { type, UUID } = moduleData;
 		const module = this.module.getModule( UUID );
 
@@ -50,8 +44,6 @@ export default class ViewsRegistry extends ViewCore {
 	}
 
 	#removeModuleView ( moduleData ) {
-		// console.log( `ViewsRegistry - #removeModuleView` );
-
 		const view = this.getView( moduleData.UUID );
 		if ( view === undefined ) {
 			return;

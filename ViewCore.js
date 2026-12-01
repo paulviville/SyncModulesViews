@@ -8,8 +8,6 @@ export default class ViewCore extends Object3D {
 	#registry;
 
 	constructor ( module ) {
-		// console.log( `ViewCore - constructor` );
-
 		super( );
 
 		this.#setModule( module );
@@ -29,7 +27,6 @@ export default class ViewCore extends Object3D {
 
 	/// overload in children
 	#setModule ( module ) {
-		// console.log( `ViewCore - setModule` );
 		this.#module = module;
 		
 		this.setCallbacks( );
@@ -37,13 +34,10 @@ export default class ViewCore extends Object3D {
 
 	/// overload in children
 	setCallbacks ( ) {
-		// console.log( `ViewCore - setCallbacks` );
 		/// module.setOnChange( ... );
 		return;
 	}
 
 	delete ( ) {
-		// console.log( `ViewCore - delete` );
-
 	}
 }

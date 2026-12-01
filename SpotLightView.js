@@ -10,8 +10,6 @@ export default class SpotLightView extends LightView {
 
 
 	constructor ( module ) {
-		// console.log( `PointLightView - constructor` );
-		
 		super( module );
 
 		this.#setDistance( module.distance );

@@ -10,8 +10,6 @@ export default class BezierCurveView extends PointsView {
 	#sampling = 101;
 
 	constructor ( module ) {
-		console.log( "BezierCurveView - constructor" );
-
 		super( module );
 
 		this.#updateCurve( module.points );
@@ -37,8 +35,6 @@ export default class BezierCurveView extends PointsView {
 	}
 
 	#updateCurve ( points = [ ] ) {
-		console.log( "BezierCurveView - updateCurve" );
-		console.log( points );
 		if ( points.length == 0 ) {
 			return;
 		}
@@ -50,7 +46,6 @@ export default class BezierCurveView extends PointsView {
 			return new Vector3( ...position );
 		} );
 		const curvePoints = this.#computeCurve( positions );
-		console.log( curvePoints );
 
 		const lineMaterial = new LineBasicMaterial( { color: 0x000000 } );
 		const lineGeometry = new BufferGeometry( ).setFromPoints( curvePoints );
@@ -61,11 +56,9 @@ export default class BezierCurveView extends PointsView {
 	}
 
 	#computeCurve ( positions = [ ] ) {
-		console.log( "BezierCurveView - computeCurve" );
 		if ( positions.length == 0 )
 			return [ ];
 
-		console.log( positions, positions.length );
 		const curvePoints = new Array( this.#sampling );
 		const sample = 1 / ( this.#sampling - 1 );
 

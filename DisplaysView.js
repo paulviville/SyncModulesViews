@@ -11,8 +11,6 @@ export default class DisplaysView extends TransformView {
 	#cameraGroup = new THREE.Group( );
 
 	constructor ( module ) {
-		// console.log( `DisplaysView - constructor` );
-		
 		super( module );
 
 		this.add( this.#displayGroup );
@@ -20,8 +18,6 @@ export default class DisplaysView extends TransformView {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `DisplaysView - setCallbacks` );
-
 		super.setCallbacks( );
 
 		this.module.setOnChange( this.module.commands.addDisplay, 
@@ -38,8 +34,6 @@ export default class DisplaysView extends TransformView {
 	}
 
 	#addDisplay ( display ) {
-		// console.log( `DisplaysView - addDisplay` );
-
 		const { corners } = display;
 
 		const indices = [ 0, 1, 2,	1, 3, 2  ];
@@ -71,8 +65,6 @@ export default class DisplaysView extends TransformView {
 	}
 
 	#setMatrices ( matrices ) {
-		// console.log( `DisplaysView - setMatrices` );
-
 
 
 
@@ -84,10 +76,6 @@ export default class DisplaysView extends TransformView {
 	}
 
 	#updateTransform ( transform ) {
-		console.log( `DisplaysView - updateTransform` );
-		console.log( this )
-		console.log( this.matrixWorld )
-		console.log( transform )
 		// const invWorldMatrix = this.matrixWorld.clone( ).invert( );
 		if( transform.translation ) {
 			this.#cameraGroup.position.fromArray( transform.translation ).negate();

@@ -9,8 +9,6 @@ export default class CameraView extends TransformView {
 
 
 	constructor ( module ) {
-		// console.log( `CameraView - constructor` );
-		
 		super( module );
 
 		this.#updateCamera( module.camera );
@@ -18,8 +16,6 @@ export default class CameraView extends TransformView {
 	}
 
 	setCallbacks ( ) {
-		// console.log( `CameraView - setCallbacks` );
-
 		super.setCallbacks( );
 		this.module.setOnChange( this.module.commands.updateCamera, 
 			( camera ) => this.#updateCamera( camera ) 
@@ -27,10 +23,7 @@ export default class CameraView extends TransformView {
 	}
 
 	#updateCamera ( camera ) {
-		// console.log( `CameraView - #updateCamera` );
-		
 		const { fov, aspect, near, far } = camera;
-		// console.log( fov, aspect, near, far );
 		this.#cameraHelper.camera.fov = fov;
 		this.#cameraHelper.camera.aspect = aspect;
 		this.#cameraHelper.camera.near = near;

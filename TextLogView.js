@@ -5,8 +5,6 @@ export default class TextLogView extends ViewCore {
 	static type = TextLogModule.type;
 
 	constructor ( module ) {
-		console.log( `TextLogView - constructor` );
-
 		super( module );
 
 	}
@@ -27,6 +25,6 @@ export default class TextLogView extends ViewCore {
 	}
 
 	#updateLog ( textLog ) {
-		console.log( textLog );
+		/// no 3D display yet, see TextLogGUI in SyncModulesTUI
 	}
 }
