@@ -1,38 +1,55 @@
 import TransformModule from "../SyncModules/TransformModule.js";
 import ViewCore from "./ViewCore.js";
+import ViewTypes from "./ViewTypes.js";
 import { AxesHelper } from '../three/three.module.js';
 
+/**
+ * Applies the module transform to the view ( and so to its children ).
+ */
 export default class TransformView extends ViewCore {
 	static type = TransformModule.type;
 
-	#axes = new AxesHelper( 1 )
+	#axes;
 
-	constructor ( module ) {
-		super( module );
+	/**
+	 * @param {TransformModule} module
+	 * @param {import( "./ViewsRegistry.js" ).default} [registry]
+	 */
+	constructor ( module, registry ) {
+		super( module, registry );
 
-		/// debug
-		this.add( this.#axes );
-		/// end debug
+		if ( ViewCore.debug ) {
+			this.#axes = new AxesHelper( 1 );
+			this.add( this.#axes );
+		}
 
 		this.#updateTransform( module.transform );
 	}
 
 	setCallbacks ( ) {
-		this.module.setOnChange( this.module.commands.updateTransform,
-			( transform ) => this.#updateTransform( transform )
+		super.setCallbacks( );
+
+		this.listen( this.module.commands.updateTransform,
+			( { transform } ) => this.#updateTransform( transform )
 		);
 	}
 
+	/** @param {import( "../SyncModules/TransformModule.js" ).Transform} transform */
 	#updateTransform ( transform ) {
 		const { translation, rotation, scale } = transform;
-		this.position.fromArray( translation );
-		this.quaternion.fromArray( rotation );
-		this.scale.fromArray( scale );
+		if ( translation )
+			this.position.fromArray( translation );
+		if ( rotation )
+			this.quaternion.fromArray( rotation );
+		if ( scale )
+			this.scale.fromArray( scale );
 	}
 
 	delete ( ) {
 		super.delete( );
 
-		this.#axes.dispose( ); 
+		this.#axes?.dispose( );
 	}
 }
+
+ViewTypes.register( TransformView );

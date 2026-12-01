@@ -1,7 +1,12 @@
 import PrimitiveModule from "../SyncModules/PrimitiveModule.js";
 import TransformView from "./TransformView.js";
 import { ConeGeometry, BoxGeometry, Mesh, MeshPhongMaterial, CapsuleGeometry, PlaneGeometry, SphereGeometry, CylinderGeometry } from "../three/three.module.js";
+import ViewTypes from "./ViewTypes.js";
 
+/**
+ * Colored primitive shape with a transform. OPrimitiveView is the scene graph version.
+ * Legacy, kept for compatibility.
+ */
 export default class PrimitiveView extends TransformView {
 	static type = PrimitiveModule.type;
 
@@ -19,12 +24,12 @@ export default class PrimitiveView extends TransformView {
 
 	setCallbacks ( ) {
 		super.setCallbacks( );
-		this.module.setOnChange( this.module.commands.updatePrimitive, 
-			( primitive ) => this.#updatePrimitive( primitive ) 
+		this.listen( this.module.commands.updatePrimitive, 
+			( { primitive } ) => this.#updatePrimitive( primitive ) 
 		);
 
-		this.module.setOnChange( this.module.commands.updateColor, 
-			( color ) => this.#updateColor( color ) 
+		this.listen( this.module.commands.updateColor, 
+			( { color } ) => this.#updateColor( color ) 
 		);
 	}
 
@@ -70,3 +75,5 @@ export default class PrimitiveView extends TransformView {
 		this.#mesh.material.dispose( );
 	}
 }
+
+ViewTypes.register( PrimitiveView );

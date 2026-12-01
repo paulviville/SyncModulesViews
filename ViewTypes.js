@@ -1,52 +1,67 @@
-import ViewCore from "./ViewCore.js"
-import TransformView from "./TransformView.js"
-import LineView from "./LineView.js"
-import PrimitiveView from "./PrimitiveView.js"
-import CameraView from "./CameraView.js"
-import PointsView from "./PointsView.js"
-import TextLogView from "./TextLogView.js"
-import TriggerView from "./TriggerView.js"
-import ImageView from "./ImageView.js"
-import Image360View from "./Image360View.js"
-import GLTFView from "./GLTFView.js"
-import SkeletonView from "./SkeletonView.js"
-import DisplaysView from "./DisplaysView.js"
-import BezierCurveView from "./BezierCurveView.js"
-import BezierPatchView from "./BezierPatchView.js"
-import PointLightView from "./PointLightView.js"
-import AmbientLightView from "./AmbientLightView.js"
-import SpotLightView from "./SpotLightView.js"
-import DirectionalLightView from "./DirectionalLightView.js"
-import ObjectView from "./ObjectView.js"
-import OPrimitiveView from "./OPrimitiveView.js"
-import MeshView from "./MeshView.js"
+const types = new Map( ); /// module type -> view class
 
+/**
+ * Registry of view classes by module type, used by ViewsRegistry to create views.
+ * Each view file registers its class when imported: import SyncModulesViews/index.js to get all of them.
+ */
 const ViewTypes = {
-	[ ViewCore.type ]: ViewCore,
-	[ TransformView.type ]: TransformView,
-	[ LineView.type ]: LineView,
-	[ PrimitiveView.type ]: PrimitiveView,
-	[ CameraView.type ]: CameraView,
-	[ PointsView.type ]: PointsView,
-	[ TextLogView.type ]: TextLogView,
-	[ TriggerView.type ]: TriggerView,
-	[ GLTFView.type ]: GLTFView,
-	[ ImageView.type ]: ImageView,
-	[ SkeletonView.type ]: SkeletonView,
-	[ Image360View.type ]: Image360View,
-	[ DisplaysView.type ]: DisplaysView,
-	[ BezierCurveView.type ]: BezierCurveView,
-	[ BezierPatchView.type ]: BezierPatchView,
-	[ PointLightView.type ]: PointLightView,
-	[ AmbientLightView.type ]: AmbientLightView,
-	[ SpotLightView.type ]: SpotLightView,
-	[ DirectionalLightView.type ]: DirectionalLightView,
-	[ ObjectView.type ]: ObjectView,
-	[ OPrimitiveView.type ]: OPrimitiveView,
-	[ MeshView.type ]: MeshView,
-};
+	/**
+	 * Registers a view class under its static type ( the type of the module it shows ).
+	 * Registering the same class again is a no-op ( a file imported twice ).
+	 * @param {typeof import( "./ViewCore.js" ).default} View
+	 * @returns {typeof import( "./ViewCore.js" ).default} View
+	 * @throws {Error} if another class already uses the type
+	 */
+	register ( View ) {
+		const type = View.type;
+		const registered = types.get( type );
 
-Object.freeze( ViewTypes );
+		if ( registered === View ) {
+			return View;
+		}
+
+		if ( registered !== undefined ) {
+			throw new Error( `ViewTypes.register: ${ type } is already registered by another class` );
+		}
+
+		types.set( type, View );
+		return View;
+	},
+
+	/**
+	 * @param {string} type - module type
+	 * @returns {typeof import( "./ViewCore.js" ).default|undefined}
+	 */
+	get ( type ) {
+		return types.get( type );
+	},
+
+	/**
+	 * @param {string} type - module type
+	 * @returns {boolean}
+	 */
+	has ( type ) {
+		return types.has( type );
+	},
+
+	/**
+	 * View class of a module: the one of its type, or of its closest parent type with a view.
+	 * @param {import( "../SyncModules/Core/ModuleCore.js" ).default} module
+	 * @returns {typeof import( "./ViewCore.js" ).default|undefined}
+	 */
+	getForModule ( module ) {
+		for ( let Module = module.constructor; Module?.type !== undefined; Module = Object.getPrototypeOf( Module ) ) {
+			const View = types.get( Module.type );
+			if ( View !== undefined ) {
+				return View;
+			}
+		}
+	},
+
+	/** @returns {string[]} module types with a view */
+	get list ( ) {
+		return [ ...types.keys( ) ];
+	}
+}
+
 export default ViewTypes;
-
-

@@ -1,9 +1,14 @@
 import { Points, PointsMaterial, BufferGeometry, BufferAttribute } from "../three/three.module.js";
 import PointsModule from "../SyncModules/PointsModule.js";
 import ViewCore from "./ViewCore.js";
+import ViewTypes from "./ViewTypes.js";
 
 const NB_POINTS = 1000;
 
+/**
+ * Points of a PointsModule as a point cloud.
+ * Legacy, kept for compatibility.
+ */
 export default class PointsView extends ViewCore {
 	static type = PointsModule.type;
 
@@ -24,16 +29,16 @@ export default class PointsView extends ViewCore {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 		
-		this.module.setOnChange( this.module.commands.addPoints, 
-			( points ) => this.#updatePoints( points ) 
+		this.listen( this.module.commands.addPoints, 
+			( { points } ) => this.#updatePoints( points ) 
 		);
-		this.module.setOnChange( this.module.commands.updatePoints, 
-			( points ) => this.#updatePoints( points ) 
+		this.listen( this.module.commands.updatePoints, 
+			( { points } ) => this.#updatePoints( points ) 
 		);
-		this.module.setOnChange( this.module.commands.removePoints, 
-			( points ) => this.#updatePoints( points ) 
+		this.listen( this.module.commands.removePoints, 
+			( { points } ) => this.#updatePoints( points ) 
 		);
-		this.module.setOnChange( this.module.commands.clear, 
+		this.listen( this.module.commands.clear, 
 			( ) => this.#updateNbPoints( 0 ) 
 		);
 	}
@@ -72,3 +77,5 @@ export default class PointsView extends ViewCore {
 	/// TODO - Optimization
 	/// write individual update of points based on UUID if nbPoints unchanged
 }
+
+ViewTypes.register( PointsView );

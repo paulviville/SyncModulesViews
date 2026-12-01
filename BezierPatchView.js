@@ -1,7 +1,12 @@
 import BezierPatchModule from "../SyncModules/BezierPatchModule.js";
 import PointsView from "./PointsView.js";
 import { Vector3, Group, BufferGeometry, MeshLambertMaterial, LineBasicMaterial, DoubleSide, Line, PlaneGeometry, Mesh } from "../three/three.module.js";
+import ViewTypes from "./ViewTypes.js";
 
+/**
+ * Control points and the 4 x 4 Bezier patch they define.
+ * Legacy, kept for compatibility.
+ */
 export default class BezierPatchView extends PointsView {
 	static type = BezierPatchModule.type;
 	
@@ -18,11 +23,11 @@ export default class BezierPatchView extends PointsView {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.addPoints, 
-			( points ) => this.#updatePatch( points ) 
+		this.listen( this.module.commands.addPoints, 
+			( { points } ) => this.#updatePatch( points ) 
 		);
-		this.module.setOnChange( this.module.commands.updatePoints, 
-			( points ) => this.#updatePatch( points ) 
+		this.listen( this.module.commands.updatePoints, 
+			( { points } ) => this.#updatePatch( points ) 
 		);
 	}
 
@@ -112,3 +117,5 @@ export default class BezierPatchView extends PointsView {
 		return patchPoints;
 	}
 }
+
+ViewTypes.register( BezierPatchView );

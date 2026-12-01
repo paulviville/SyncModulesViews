@@ -6,8 +6,12 @@ import { SceneGraph } from "../../SyncModules/GLTFModule.js";
 import uuid from "../../SyncModules/Core/uuid.js";
 // import { SceneNode } from "../../SyncModules/GLTFModule.js";
 
-const DRACO_PATH = "../../three/loaders/DracoUtils/";
+/// resolved from this file, not from the page
+const DRACO_PATH = new URL( "../../three/loaders/DracoUtils/", import.meta.url ).href;
 
+/**
+ * Imports a glTF / glb file chosen by the user into a GLTFModule or MeshModule ( synced ).
+ */
 export default class GLTFImportController {
 	#module;
 

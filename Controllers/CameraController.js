@@ -1,7 +1,10 @@
-import { OrbitControls } from "controls/OrbitControls.js";
+import { OrbitControls } from "../../three/controls/OrbitControls.js";
 
 // new OrbitControls( );
 
+/**
+ * Orbit controls that write the camera transform to a module ( synced ).
+ */
 export default class CameraController extends OrbitControls {
 	#module;
 	

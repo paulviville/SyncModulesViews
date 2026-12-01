@@ -1,7 +1,12 @@
 import SkeletonModule from "../SyncModules/SkeletonModule.js";
 import ViewCore from "./ViewCore.js";
 import { AxesHelper, SkeletonHelper, Bone, Group } from '../three/three.module.js';
+import ViewTypes from "./ViewTypes.js";
 
+/**
+ * Bones of a SkeletonModule with a skeleton helper.
+ * Legacy, kept for compatibility.
+ */
 export default class SkeletonView extends ViewCore {
 	static type = SkeletonModule.type;
 
@@ -18,10 +23,10 @@ export default class SkeletonView extends ViewCore {
 	}
 
 	setCallbacks ( ) {
-		this.module.setOnChange( this.module.commands.setBones,
+		this.listen( this.module.commands.setBones,
 			( { bones } ) => this.#setBones( bones )
 		);
-		this.module.setOnChange( this.module.commands.setTransforms,
+		this.listen( this.module.commands.setTransforms,
 			( { boneTransforms } ) => this.#setTransforms( boneTransforms )
 		);
 	}
@@ -70,3 +75,5 @@ export default class SkeletonView extends ViewCore {
 		super.delete( );
 	}
 }
+
+ViewTypes.register( SkeletonView );

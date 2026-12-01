@@ -1,19 +1,29 @@
 import ImageModule from "../SyncModules/ImageModule.js";
 import TransformView from "./TransformView.js";
 import ViewCore from "./ViewCore.js";
-import { DoubleSide, PlaneGeometry, MeshBasicMaterial, Mesh, Texture } from "../three/three.module.js";
+import ViewTypes from "./ViewTypes.js";
+import decodeImage from "./ImageDecoder.js";
+import { DoubleSide, PlaneGeometry, MeshBasicMaterial, Mesh } from "../three/three.module.js";
 
+/**
+ * Image on a quad, scaled to the image aspect ratio.
+ */
 export default class ImageView extends TransformView {
 	static type = ImageModule.type;
 
-	#quadMesh;
+	#quadMesh = new Mesh(
+		new PlaneGeometry( 1, 1 ),
+		new MeshBasicMaterial( { map: null, side: DoubleSide } ),
+	);
+	#imageRequest = 0; /// latest decoding, older results are dropped
 
-	constructor ( module ) {
-		super( module );
+	/**
+	 * @param {ImageModule} module
+	 * @param {import( "./ViewsRegistry.js" ).default} [registry]
+	 */
+	constructor ( module, registry ) {
+		super( module, registry );
 
-		const planeGeometry = new PlaneGeometry( 1, 1 );
-		const planeMaterial = new MeshBasicMaterial( { map: null, side: DoubleSide } );
-		this.#quadMesh = new Mesh( planeGeometry, planeMaterial );
 		this.add( this.#quadMesh );
 
 		this.#setImage( module.image );
@@ -21,45 +31,39 @@ export default class ImageView extends TransformView {
 
 	setCallbacks ( ) {
 		super.setCallbacks( );
-		this.module.setOnChange( this.module.commands.setImage,
+
+		this.listen( this.module.commands.setImage,
 			( { image } ) => this.#setImage( image )
 		);
 	}
 
+	/** @param {string} [image] - data URL */
 	#setImage ( image ) {
-		if ( image === undefined ) 
+		if ( image === undefined )
 			return;
 
-        const parts = image.split(",");
-        const mime = parts[0].match(/:(.*?);/)[1];
-        const binary = atob(parts[1]);
-        const bytes = new Uint8Array( binary.length );
-        for( let i = 0; i < binary.length; ++i)
-            bytes[i] = binary.charCodeAt(i);
+		const request = ++this.#imageRequest;
+		decodeImage( image ).then( ( { texture, width, height } ) => {
+			if ( request != this.#imageRequest ) {
+				texture.dispose( );
+				return;
+			}
 
-        const blob = new Blob([bytes], {type: mime });
+			const material = this.#quadMesh.material;
+			material.map?.dispose( );
+			material.map = texture;
+			material.needsUpdate = true;
 
-        createImageBitmap( blob, { imageOrientation: "flipY"} ).then( ( img ) => {
-			const texture = new Texture( img );
-			texture.needsUpdate = true
-			this.#quadMesh.material.map = texture;
-			this.#quadMesh.material.needsUpdate = true;
+			this.#quadMesh.scale.set( width / height, 1, 1 );
+		} ).catch( error => console.error( `ImageView - ${ this.module.UUID } - image decoding failed`, error ) );
+	}
 
-			const { width, height } = img;
-			const aspect = width / height;
-			this.#quadMesh.scale.set( aspect, 1, 1 );
-        } );
-		// const img = new Image( );
-		// img.onload = ( ) => {
-		// 	const texture = new Texture( img );
-		// 	texture.needsUpdate = true
-		// 	this.#quadMesh.material.map = texture;
-		// 	this.#quadMesh.material.needsUpdate = true;
+	delete ( ) {
+		super.delete( );
 
-		// 	const { width, height } = img;
-		// 	const aspect = width / height;
-		// 	this.#quadMesh.scale.set( aspect, 1, 1 );
-		// }
-		// img.src = image;
+		this.#imageRequest++;
+		ViewCore.dispose( this.#quadMesh );
 	}
 }
+
+ViewTypes.register( ImageView );

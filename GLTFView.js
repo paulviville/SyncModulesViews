@@ -3,7 +3,15 @@ import ViewCore from "./ViewCore.js";
 // import { GLTFLoader } from "loaders/GLTFLoader.js";
 import { GLTFLoader } from "../three/loaders/GLTFLoader.js";
 import { DRACOLoader } from "../three/loaders/DRACOLoader.js";
+import ViewTypes from "./ViewTypes.js";
 
+/// resolved from this file, not from the page
+const DRACO_PATH = new URL( "../three/loaders/DracoUtils/", import.meta.url ).href;
+
+/**
+ * glTF scene from a GLTFModule file, with its synchronized node transforms.
+ * Legacy, kept for compatibility.
+ */
 export default class GLTFView extends ViewCore {
 	static type = GLTFModule.type;
 
@@ -20,14 +28,14 @@ export default class GLTFView extends ViewCore {
 	}
 
 	setCallbacks ( ) {
-		this.module.setOnChange( this.module.commands.updateFile,
-			( file ) => this.#updateFile( file )
+		this.listen( this.module.commands.updateFile,
+			( { file } ) => this.#updateFile( file )
 		);
-		this.module.setOnChange( this.module.commands.updateNodes,
-			( nodes ) => this.#updateNodes( nodes )
+		this.listen( this.module.commands.updateNodes,
+			( { nodes } ) => this.#updateNodes( nodes )
 		);
-		this.module.setOnChange( this.module.commands.setNodesMap,
-			( nodesMap ) => this.#setNodesMap( nodesMap )
+		this.listen( this.module.commands.setNodesMap,
+			( { nodesMap } ) => this.#setNodesMap( nodesMap )
 		);
 	}
 
@@ -58,7 +66,7 @@ export default class GLTFView extends ViewCore {
 
 
 		const dracoLoader = new DRACOLoader( );
-		dracoLoader.setDecoderPath("../three/loaders/DracoUtils/");
+		dracoLoader.setDecoderPath( DRACO_PATH );
 		const gltfLoader = new GLTFLoader( );
 		gltfLoader.setDRACOLoader( dracoLoader );
 
@@ -124,3 +132,5 @@ export default class GLTFView extends ViewCore {
 		}
 	}
 }
+
+ViewTypes.register( GLTFView );

@@ -1,7 +1,12 @@
 import BezierCurveModule from "../SyncModules/BezierCurveModule.js";
 import PointsView from "./PointsView.js";
 import { Vector3, Group, BufferGeometry, LineBasicMaterial, Line } from "../three/three.module.js";
+import ViewTypes from "./ViewTypes.js";
 
+/**
+ * Control points and the Bezier curve through them.
+ * Legacy, kept for compatibility.
+ */
 export default class BezierCurveView extends PointsView {
 	static type = BezierCurveModule.type;
 	
@@ -20,16 +25,16 @@ export default class BezierCurveView extends PointsView {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.addPoints, 
-			( points ) => this.#updateCurve( points ) 
+		this.listen( this.module.commands.addPoints, 
+			( { points } ) => this.#updateCurve( points ) 
 		);
-		this.module.setOnChange( this.module.commands.updatePoints, 
-			( points ) => this.#updateCurve( points ) 
+		this.listen( this.module.commands.updatePoints, 
+			( { points } ) => this.#updateCurve( points ) 
 		);
-		this.module.setOnChange( this.module.commands.removePoints, 
-			( points ) => this.#updateCurve( points ) 
+		this.listen( this.module.commands.removePoints, 
+			( { points } ) => this.#updateCurve( points ) 
 		);
-		this.module.setOnChange( this.module.commands.clear, 
+		this.listen( this.module.commands.clear, 
 			( ) => this.#updateCurve( ) 
 		);
 	}
@@ -80,3 +85,5 @@ export default class BezierCurveView extends PointsView {
 		return curvePoints;
 	}
 }
+
+ViewTypes.register( BezierCurveView );

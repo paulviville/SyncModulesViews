@@ -1,3 +1,6 @@
+/**
+ * Imports an image file chosen by the user into an ImageModule ( synced ).
+ */
 export default class ImageImportController {
 	#module;
 

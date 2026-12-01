@@ -1,6 +1,9 @@
 import { TransformControls } from "../../three/controls/TransformControls.js";
 import { Object3D } from '../../three/three.module.js';
 
+/**
+ * Transform gizmo moving one node of a GLTFModule ( synced ).
+ */
 export default class SceneGraphController extends TransformControls {
 	#dummy = new Object3D( );
 	#module;

@@ -1,6 +1,9 @@
 import { TransformControls } from "../../three/controls/TransformControls.js";
 import { Object3D } from '../../three/three.module.js';
 
+/**
+ * Transform gizmo moving a module with updateTransform ( synced ).
+ */
 export default class TransformController extends TransformControls {
 	#dummy = new Object3D( );
 	#module;
