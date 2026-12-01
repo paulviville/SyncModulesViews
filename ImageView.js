@@ -1,5 +1,5 @@
 import ImageModule from "../SyncModules/ImageModule.js";
-import TransformView from "./TransformView.js";
+import ObjectView from "./ObjectView.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";
 import decodeImage from "./ImageDecoder.js";
@@ -8,7 +8,7 @@ import { DoubleSide, PlaneGeometry, MeshBasicMaterial, Mesh } from "../three/thr
 /**
  * Image on a quad, scaled to the image aspect ratio.
  */
-export default class ImageView extends TransformView {
+export default class ImageView extends ObjectView {
 	static type = ImageModule.type;
 
 	#quadMesh = new Mesh(

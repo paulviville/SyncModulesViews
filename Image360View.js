@@ -1,5 +1,5 @@
 import Image360Module from "../SyncModules/Image360Module.js";
-import TransformView from "./TransformView.js";
+import ObjectView from "./ObjectView.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";
 import decodeImage from "./ImageDecoder.js";
@@ -8,7 +8,7 @@ import { DoubleSide, MeshBasicMaterial, Mesh, SphereGeometry } from "../three/th
 /**
  * 360 image inside a sphere of radius 10.
  */
-export default class Image360View extends TransformView {
+export default class Image360View extends ObjectView {
 	static type = Image360Module.type;
 
 	#sphereMesh = new Mesh(
