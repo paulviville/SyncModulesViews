@@ -27,4 +27,23 @@ Import `index.js`: it registers every view in `ViewTypes`. A module type without
 5. call `ViewTypes.register( Class )` and add the file to `index.js`.
 
 ## Controllers
-`Controllers/` holds tools that edit modules from the scene ( transform gizmo, camera orbit, glTF and image import ). They are not views and are imported directly.
+`Controllers/` holds tools that edit modules from the scene ( transform gizmo, camera orbit, glb and image import ). They are not views and are imported directly.
+
+### GLB import
+`Controllers/GLBImportController.js` imports `.glb` files into modules ( synced ), with `libs/gltf-transform.js` ( gltf-transform 4.5.1 bundle, rebuild steps in its header ):
+
+```js
+const controller = new GLBImportController( modulesRegistry );
+const file = await controller.pickFile( );                        /// file input, or await controller.fetchFile( url )
+await controller.importAsMesh( file, { parent, label } );          /// whole file in one MeshModule ( or { module } to fill an existing one )
+const root = await controller.importSplit( file, { parent } );     /// one module per visible node, under a root ObjectModule
+controller.removeTree( root.UUID );                               /// removes a module and all its descendants
+```
+
+Split import:
+- empty / group nodes -> `ObjectModule`, meshes -> `MeshModule`, `KHR_lights_punctual` -> point / spot / directional light modules ( a light on a node with a mesh or children becomes its child );
+- each `MeshModule` holds its own glb with only its node's mesh, materials and textures: data shared by several meshes is repeated ( `bath_day.glb`, 792 KB, becomes about 10 MB of messages );
+- Draco geometry is decoded ( three.js decoder from `three/loaders/DracoUtils` ) and written uncompressed;
+- skinned meshes become static meshes in bind pose; bones, animations, cameras and nodes with nothing visible below them are left out.
+
+`GLTFImportController.js` is deprecated: it targets the legacy `GLTFModule` ( GLTFGUI, deployed XR client ).

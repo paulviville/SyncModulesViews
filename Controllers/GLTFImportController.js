@@ -11,6 +11,7 @@ const DRACO_PATH = new URL( "../../three/loaders/DracoUtils/", import.meta.url )
 
 /**
  * Imports a glTF / glb file chosen by the user into a GLTFModule or MeshModule ( synced ).
+ * @deprecated use GLBImportController. Kept for GLTFModule ( GLTFGUI, deployed XR client ).
  */
 export default class GLTFImportController {
 	#module;
