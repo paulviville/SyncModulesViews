@@ -3,8 +3,12 @@ import LightView from "./LightView.js";
 import ViewTypes from "./ViewTypes.js";
 import { SpotLight, SpotLightHelper } from "../three/three.module.js";
 
+/// direction of the spot in the module space: rotate the module to aim it
+const DIRECTION = [ 0, -1, 0 ];
+
 /**
- * Spot light with its helper.
+ * Spot light at the module position, shining along the module's local -Y ( down when not rotated ),
+ * with its helper.
  */
 export default class SpotLightView extends LightView {
 	static type = SpotLightModule.type;
@@ -19,7 +23,12 @@ export default class SpotLightView extends LightView {
 	constructor ( module, registry ) {
 		super( module, registry );
 
+		/// three.js puts the light at ( 0, 1, 0 ): it belongs at the module position
+		this.#spotLight.position.set( 0, 0, 0 );
+		/// the target must be in the scene for its matrix to be updated, and follows the module
+		this.#spotLight.target.position.fromArray( DIRECTION );
 		this.add( this.#spotLight );
+		this.add( this.#spotLight.target );
 		this.add( this.#spotLightHelper );
 
 		this.#setDistance( module.distance );

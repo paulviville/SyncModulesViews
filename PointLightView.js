@@ -1,7 +1,7 @@
 import PointLightModule from "../SyncModules/PointLightModule.js";
 import LightView from "./LightView.js";
 import ViewTypes from "./ViewTypes.js";
-import { PointLight, PointLightHelper } from "../three/three.module.js";
+import { PointLight, PointLightHelper, Matrix4 } from "../three/three.module.js";
 
 /**
  * Point light with its helper.
@@ -18,6 +18,10 @@ export default class PointLightView extends LightView {
 	 */
 	constructor ( module, registry ) {
 		super( module, registry );
+
+		/// the helper uses the light world matrix as its own matrix, which applies the module
+		/// transform twice under this view: the light is at the view origin, identity is enough
+		this.#pointLightHelper.matrix = new Matrix4( );
 
 		this.add( this.#pointLight );
 		this.add( this.#pointLightHelper );
