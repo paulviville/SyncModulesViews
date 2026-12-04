@@ -52,20 +52,21 @@ const toN = ( side ) => new THREE.Quaternion( ).setFromAxisAngle( new THREE.Vect
 const GRIP_N = new THREE.Quaternion( ).setFromAxisAngle( new THREE.Vector3( 1, 0, 0 ), -Math.PI / 2 );
 
 /**
- * Settings per arm, side -1 left, +1 right. The wrist offsets are estimates ( fist center 7 cm from
- * the wrist, 3 cm toward the palm ): to be tuned in a headset.
+ * Settings per arm, side -1 left, +1 right. The wrist offsets put the grip origin ( on the handle
+ * axis ) in the middle of a fist closed around the handle ( mixamo Y Bot fingers curled, the handle
+ * across the middle phalanges ): 11.5 cm from the wrist, 2.4 cm toward the palm.
  * @type {Object<string, ArmSettings>}
  */
 const ARMS = Object.freeze( {
 	left: {
 		hold: GRIP_N.clone( ).multiply( toN( -1 ) ),
-		wrist: new THREE.Vector3( -0.03, 0.07, 0 ),
+		wrist: new THREE.Vector3( -0.024, 0.115, 0 ),
 		...elbowReference( -1 ),
 		rest: new THREE.Vector3( -0.08, -0.5, -0.05 ),
 	},
 	right: {
 		hold: GRIP_N.clone( ).multiply( toN( 1 ) ),
-		wrist: new THREE.Vector3( 0.03, 0.07, 0 ),
+		wrist: new THREE.Vector3( 0.024, 0.115, 0 ),
 		...elbowReference( 1 ),
 		rest: new THREE.Vector3( 0.08, -0.5, -0.05 ),
 	},
