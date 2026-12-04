@@ -52,21 +52,22 @@ const toN = ( side ) => new THREE.Quaternion( ).setFromAxisAngle( new THREE.Vect
 const GRIP_N = new THREE.Quaternion( ).setFromAxisAngle( new THREE.Vector3( 1, 0, 0 ), -Math.PI / 2 );
 
 /**
- * Settings per arm, side -1 left, +1 right. The wrist offsets lay a fingerless palm ( mixamo Y Bot,
- * fingers removed ) against the controller handle: the handle across the palm near the knuckles, 9 cm
- * from the wrist, the palm face on the handle surface ( wrist 6 cm from the handle axis ).
+ * Settings per arm, side -1 left, +1 right. The wrist offsets put the wrist where it is for a fist
+ * closed around the controller handle ( mixamo Y Bot hand, the handle across the middle phalanges ):
+ * 11.5 cm from the grip origin ( on the handle axis ), 2.4 cm toward the back of the hand. A handless
+ * look ends there, the controller model standing for the hand.
  * @type {Object<string, ArmSettings>}
  */
 const ARMS = Object.freeze( {
 	left: {
 		hold: GRIP_N.clone( ).multiply( toN( -1 ) ),
-		wrist: new THREE.Vector3( -0.06, 0.09, 0 ),
+		wrist: new THREE.Vector3( -0.024, 0.115, 0 ),
 		...elbowReference( -1 ),
 		rest: new THREE.Vector3( -0.08, -0.5, -0.05 ),
 	},
 	right: {
 		hold: GRIP_N.clone( ).multiply( toN( 1 ) ),
-		wrist: new THREE.Vector3( 0.06, 0.09, 0 ),
+		wrist: new THREE.Vector3( 0.024, 0.115, 0 ),
 		...elbowReference( 1 ),
 		rest: new THREE.Vector3( 0.08, -0.5, -0.05 ),
 	},
