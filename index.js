@@ -9,6 +9,7 @@ export { default as ViewTypes } from "./ViewTypes.js";
 export { default as ViewsRegistry, default } from "./ViewsRegistry.js";
 
 export { default as AmbientLightView } from "./AmbientLightView.js";
+export { default as AvatarView } from "./AvatarView.js";
 export { default as CameraView } from "./CameraView.js";
 export { default as DirectionalLightView } from "./DirectionalLightView.js";
 export { default as DisplaysView } from "./DisplaysView.js";
