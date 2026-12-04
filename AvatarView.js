@@ -1,4 +1,5 @@
 import AvatarModule from "../SyncModules/AvatarModule.js";
+import AvatarIK from "./AvatarIK.js";
 import ObjectView from "./ObjectView.js";
 import ViewTypes from "./ViewTypes.js";
 
@@ -8,6 +9,10 @@ import ViewTypes from "./ViewTypes.js";
  *
  * Shows a part only while its role is tracked ( the chest follows the head ) and not hidden locally:
  * the user of the avatar hides its own head, which would block the camera.
+ *
+ * Body: if the chest part holds a humanoid skeleton ( mixamo bone names, e.g. an upper body glb ), its
+ * head and arms follow the head and hands parts ( AvatarIK ), solved on every pose. A hidden head
+ * collapses the skeleton head.
  */
 export default class AvatarView extends ObjectView {
 	static type = AvatarModule.type;
@@ -23,6 +28,7 @@ export default class AvatarView extends ObjectView {
 	#hidden = new Set( ); /// roles hidden locally
 	#partViews = new Map( ); /// role -> part view whose visibility is set here
 	#onChildAdded = ( ) => this.#updateParts( );
+	#ik; /// AvatarIK of the chest part skeleton, found again when the chest look changes
 
 	/**
 	 * @param {AvatarModule} module
@@ -45,6 +51,9 @@ export default class AvatarView extends ObjectView {
 		);
 		this.listen( this.module.commands.setTracked,
 			( ) => this.#updateParts( )
+		);
+		this.listen( this.module.commands.updatePose,
+			( ) => this.#solveBody( )
 		);
 	}
 
@@ -107,6 +116,34 @@ export default class AvatarView extends ObjectView {
 		}
 
 		this.#partViews = partViews;
+		this.#solveBody( );
+	}
+
+	/**
+	 * Poses the chest part skeleton, if any, from the head and the tracked hands.
+	 */
+	#solveBody ( ) {
+		const chest = this.#partViews.get( AvatarModule.roles.chest );
+		if ( chest === undefined ) {
+			return;
+		}
+
+		if ( this.#ik?.root !== chest || !this.#ik.attached ) {
+			this.#ik = AvatarIK.find( chest );
+		}
+		if ( this.#ik === undefined ) {
+			return;
+		}
+
+		const tracked = this.module.tracked;
+		const target = ( role ) => tracked[ role ] ? this.#partViews.get( role ) : undefined;
+		this.#ik.solve( {
+			chest,
+			head: target( AvatarModule.roles.head ),
+			left: target( AvatarModule.roles.left ),
+			right: target( AvatarModule.roles.right ),
+			headHidden: this.#hidden.has( AvatarModule.roles.head ),
+		} );
 	}
 
 	/** Shows every part view whose visibility was set here. */
@@ -115,6 +152,7 @@ export default class AvatarView extends ObjectView {
 			view.visible = true;
 		}
 		this.#partViews.clear( );
+		this.#ik = undefined;
 	}
 }
 
