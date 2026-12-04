@@ -20,9 +20,30 @@ const BONES = Object.freeze( {
  * @property {THREE.Quaternion} hold - hand rest orientation ( T-pose, palm down ) to the hand holding a
  * controller with the identity grip pose ( handle along -z, +x right )
  * @property {THREE.Vector3} wrist - wrist position from the grip origin, grip space
- * @property {THREE.Vector3} pole - elbow direction hint
+ * @property {THREE.Vector3} reach - reference arm direction ( shoulder to wrist )
+ * @property {THREE.Vector3} pole - elbow direction for the reference direction, perpendicular to it
  * @property {THREE.Vector3} rest - wrist from the shoulder, arm not tracked
  */
+
+/**
+ * Elbow reference of the left arm, x mirrored for the right: hand raised forward and outward, elbow
+ * down. For another arm direction the elbow pole is turned by the smallest rotation from the
+ * reference direction: continuous everywhere except at the opposite direction ( a direction field on a
+ * sphere has at least one singular point ), behind the lower back on the other side, out of reach in
+ * practice. A fixed pole flips the elbow when the arm points along it ( or opposite ).
+ * @param {number} side - -1 left, +1 right
+ * @returns {{ reach: THREE.Vector3, pole: THREE.Vector3 }}
+ */
+const elbowReference = ( side ) => {
+	const reach = new THREE.Vector3( side * 0.5, 0.4, -0.75 ).normalize( );
+	const pole = new THREE.Vector3( side * 0.3, -1, 0.2 );
+	pole.addScaledVector( reach, -pole.dot( reach ) ).normalize( );
+	return { reach, pole };
+};
+
+/// reach softened in the last part of the arm length: the elbow stretches out smoothly instead of
+/// snapping straight ( the wrist stops short of far targets )
+const SOFT_REACH = 0.08;
 
 /// T-pose ( arm along -x for the left, palm down ) to arm forward, palm inward, thumb up ( N ), then
 /// the grip of N ( handle along +y ) back to the identity grip: Rx( -90° )
@@ -39,13 +60,13 @@ const ARMS = Object.freeze( {
 	left: {
 		hold: GRIP_N.clone( ).multiply( toN( -1 ) ),
 		wrist: new THREE.Vector3( -0.03, 0.07, 0 ),
-		pole: new THREE.Vector3( -0.5, -1, 0.3 ).normalize( ),
+		...elbowReference( -1 ),
 		rest: new THREE.Vector3( -0.08, -0.5, -0.05 ),
 	},
 	right: {
 		hold: GRIP_N.clone( ).multiply( toN( 1 ) ),
 		wrist: new THREE.Vector3( 0.03, 0.07, 0 ),
-		pole: new THREE.Vector3( 0.5, -1, 0.3 ).normalize( ),
+		...elbowReference( 1 ),
 		rest: new THREE.Vector3( 0.08, -0.5, -0.05 ),
 	},
 } );
@@ -198,18 +219,17 @@ export default class AvatarIK {
 
 		/// elbow: law of cosines in the plane of the shoulder, the target and the pole
 		const direction = target.clone( ).sub( _a );
-		const reach = THREE.MathUtils.clamp( direction.length( ), 1e-4, ( upperLength + foreLength ) * 0.9999 );
+		const reach = AvatarIK.#softReach( direction.length( ), upperLength + foreLength );
 		direction.normalize( );
 		const cos = THREE.MathUtils.clamp(
 			( upperLength * upperLength + reach * reach - foreLength * foreLength ) / ( 2 * upperLength * reach ), -1, 1
 		);
 
-		const pole = settings.pole.clone( ).applyQuaternion( _chestQ );
-		pole.addScaledVector( direction, -pole.dot( direction ) );
-		if ( pole.lengthSq( ) < 1e-8 ) {
-			pole.set( 0, -1, 0 ).addScaledVector( direction, direction.y );
-		}
-		pole.normalize( );
+		/// pole of the reference direction, turned with the arm
+		const reference = settings.reach.clone( ).applyQuaternion( _chestQ );
+		const pole = settings.pole.clone( ).applyQuaternion( _chestQ )
+			.applyQuaternion( _q.setFromUnitVectors( reference, direction ) );
+		pole.addScaledVector( direction, -pole.dot( direction ) ).normalize( );
 
 		const elbow = _a.clone( )
 			.addScaledVector( direction, upperLength * cos )
@@ -222,6 +242,22 @@ export default class AvatarIK {
 			AvatarIK.#setWorldQuaternion( wrist, handQ );
 			wrist.updateWorldMatrix( false, true );
 		}
+	}
+
+	/**
+	 * Shoulder to wrist distance: the distance to the target, eased in the last SOFT_REACH part of
+	 * the arm length so that it never reaches the full length.
+	 * @param {number} distance
+	 * @param {number} length - arm length
+	 * @returns {number}
+	 */
+	static #softReach ( distance, length ) {
+		const soft = SOFT_REACH * length;
+		const start = length - soft;
+		if ( distance <= start ) {
+			return Math.max( distance, 1e-4 );
+		}
+		return start + soft * ( 1 - Math.exp( -( distance - start ) / soft ) );
 	}
 
 	/**
