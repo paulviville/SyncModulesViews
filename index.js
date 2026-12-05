@@ -9,6 +9,7 @@ export { default as ViewTypes } from "./ViewTypes.js";
 export { default as ViewsRegistry, default } from "./ViewsRegistry.js";
 
 export { default as AmbientLightView } from "./AmbientLightView.js";
+export { default as AudioView } from "./AudioView.js";
 export { default as AvatarView } from "./AvatarView.js";
 export { default as CameraView } from "./CameraView.js";
 export { default as DirectionalLightView } from "./DirectionalLightView.js";
@@ -21,6 +22,7 @@ export { default as MeshView } from "./MeshView.js";
 export { default as ObjectView } from "./ObjectView.js";
 export { default as OPrimitiveView } from "./OPrimitiveView.js";
 export { default as PointLightView } from "./PointLightView.js";
+export { default as PositionalAudioView } from "./PositionalAudioView.js";
 export { default as SpotLightView } from "./SpotLightView.js";
 export { default as TextLogView } from "./TextLogView.js";
 export { default as TransformView } from "./TransformView.js";

@@ -46,4 +46,16 @@ Split import:
 - Draco geometry is decoded ( three.js decoder from `three/loaders/DracoUtils` ) and written uncompressed;
 - skinned meshes become static meshes in bind pose; bones, animations, cameras and nodes with nothing visible below them are left out.
 
+### Audio
+`AudioView` ( three.js `Audio` ) and `PositionalAudioView` ( `PositionalAudio`, cone helper from `libs/PositionalAudioHelper.js`, copied from three.js ) share `AudioView.listener`: the client adds it to its camera. Nothing resumes the audio context, which browsers keep suspended until a user gesture: the client calls `AudioView.listener.context.resume( )`.
+
+`Controllers/AudioImportController.js` imports audio files ( mp3, ogg, wav, m4a, aac, flac, webm ) into modules ( synced ), as a data URL with the decoded duration. Files over `MAX_AUDIO_FILE_SIZE` ( 10 MB ) or that cannot be decoded are refused:
+
+```js
+const controller = new AudioImportController( modulesRegistry );
+const file = await controller.pickFile( );                          /// file input, or await controller.fetchFile( url )
+await controller.importAsAudio( file, { parent, label } );           /// new AudioModule ( or { module } to fill an existing one )
+await controller.importAsPositionalAudio( file, { parent, label } ); /// new PositionalAudioModule
+```
+
 `GLTFImportController.js` is deprecated: it targets the legacy `GLTFModule` ( GLTFGUI, deployed XR client ).
