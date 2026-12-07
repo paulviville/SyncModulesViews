@@ -26,6 +26,9 @@ Import `index.js`: it registers every view in `ViewTypes`. A module type without
 4. extend `delete( )` to dispose geometries, materials and textures ( `ViewCore.dispose( object )` ), calling `super.delete( )`;
 5. call `ViewTypes.register( Class )` and add the file to `index.js`.
 
+## Notes
+`NoteView` draws the text of a `NoteModule` on a quad facing +Z, readable from both sides and sized to the text ( a line is 0.1 high, before the module scale ). Line breaks are kept and long lines wrapped.
+
 ## Controllers
 `Controllers/` holds tools that edit modules from the scene ( transform gizmo, camera orbit, glb and image import ). They are not views and are imported directly.
 

@@ -19,6 +19,7 @@ export { default as ImageView } from "./ImageView.js";
 export { default as LightView } from "./LightView.js";
 export { default as LineView } from "./LineView.js";
 export { default as MeshView } from "./MeshView.js";
+export { default as NoteView } from "./NoteView.js";
 export { default as ObjectView } from "./ObjectView.js";
 export { default as OPrimitiveView } from "./OPrimitiveView.js";
 export { default as PointLightView } from "./PointLightView.js";
