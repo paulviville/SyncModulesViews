@@ -1,6 +1,6 @@
 import { Matrix4, Quaternion, Vector3 } from "../../three/three.module.js";
-import DisplaysModule from "../../SyncModules/DisplaysModule.js";
-import OCameraModule from "../../SyncModules/OCameraModule.js";
+import DisplaysModule from "../../SyncModules/objects/DisplaysModule.js";
+import OCameraModule from "../../SyncModules/objects/OCameraModule.js";
 
 const rootUUID = "00000000-0000-0000-0000-000000000000";
 
@@ -123,7 +123,7 @@ export default class DisplayCameraController {
 	}
 
 	/**
-	 * @param {import( "../../SyncModules/ObjectModule.js" ).default} module
+	 * @param {import( "../../SyncModules/objects/ObjectModule.js" ).default} module
 	 * @returns {Matrix4} world matrix of the module parent, from the module transforms
 	 */
 	static #parentWorld ( module ) {

@@ -1,4 +1,4 @@
-import PrimitiveModule from "../SyncModules/PrimitiveModule.js";
+import PrimitiveModule from "../SyncModules/objects/PrimitiveModule.js";
 import TransformView from "./TransformView.js";
 import { ConeGeometry, BoxGeometry, Mesh, MeshPhongMaterial, CapsuleGeometry, PlaneGeometry, SphereGeometry, CylinderGeometry } from "../three/three.module.js";
 import ViewTypes from "./ViewTypes.js";

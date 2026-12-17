@@ -1,4 +1,4 @@
-import GLTFModule from "../SyncModules/GLTFModule.js";
+import GLTFModule from "../SyncModules/objects/GLTFModule.js";
 import ViewCore from "./ViewCore.js";
 // import { GLTFLoader } from "loaders/GLTFLoader.js";
 import { GLTFLoader } from "../three/loaders/GLTFLoader.js";

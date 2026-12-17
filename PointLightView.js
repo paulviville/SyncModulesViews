@@ -1,4 +1,4 @@
-import PointLightModule from "../SyncModules/PointLightModule.js";
+import PointLightModule from "../SyncModules/lights/PointLightModule.js";
 import LightView from "./LightView.js";
 import ViewTypes from "./ViewTypes.js";
 import { PointLight, PointLightHelper, Matrix4 } from "../three/three.module.js";

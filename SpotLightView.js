@@ -1,4 +1,4 @@
-import SpotLightModule from "../SyncModules/SpotLightModule.js";
+import SpotLightModule from "../SyncModules/lights/SpotLightModule.js";
 import LightView from "./LightView.js";
 import ViewTypes from "./ViewTypes.js";
 import { SpotLight, SpotLightHelper } from "../three/three.module.js";

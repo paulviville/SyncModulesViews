@@ -1,4 +1,4 @@
-import MeshModule from "../SyncModules/MeshModule.js";
+import MeshModule from "../SyncModules/objects/MeshModule.js";
 import ObjectView from "./ObjectView.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";

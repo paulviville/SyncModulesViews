@@ -87,10 +87,10 @@ export default class AudioImportController {
 	 * File in an AudioModule ( synced ).
 	 * @param {AudioImportFile} file
 	 * @param {Object} [options]
-	 * @param {import( "../../SyncModules/AudioModule.js" ).default} [options.module] - any audio module, created if omitted
-	 * @param {import( "../../SyncModules/ObjectModule.js" ).default} [options.parent] - for a created module
+	 * @param {import( "../../SyncModules/audio/AudioModule.js" ).default} [options.module] - any audio module, created if omitted
+	 * @param {import( "../../SyncModules/objects/ObjectModule.js" ).default} [options.parent] - for a created module
 	 * @param {string} [options.label] - for a created module, file name if omitted
-	 * @returns {Promise<import( "../../SyncModules/AudioModule.js" ).default>}
+	 * @returns {Promise<import( "../../SyncModules/audio/AudioModule.js" ).default>}
 	 */
 	importAsAudio ( file, options = { } ) {
 		return this.#import( "AudioModule", file, options );
@@ -100,7 +100,7 @@ export default class AudioImportController {
 	 * File in a PositionalAudioModule ( synced ).
 	 * @param {AudioImportFile} file
 	 * @param {Object} [options] - see importAsAudio
-	 * @returns {Promise<import( "../../SyncModules/PositionalAudioModule.js" ).default>}
+	 * @returns {Promise<import( "../../SyncModules/audio/PositionalAudioModule.js" ).default>}
 	 */
 	importAsPositionalAudio ( file, options = { } ) {
 		return this.#import( "PositionalAudioModule", file, options );
@@ -111,7 +111,7 @@ export default class AudioImportController {
 	 * @param {string} type - module type, for a created module
 	 * @param {AudioImportFile} file
 	 * @param {Object} options - see importAsAudio
-	 * @returns {Promise<import( "../../SyncModules/AudioModule.js" ).default>}
+	 * @returns {Promise<import( "../../SyncModules/audio/AudioModule.js" ).default>}
 	 */
 	async #import ( type, file, { module, parent, label } = { } ) {
 		if ( file.buffer.byteLength > MAX_AUDIO_FILE_SIZE ) {

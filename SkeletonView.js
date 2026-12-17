@@ -1,4 +1,4 @@
-import SkeletonModule from "../SyncModules/SkeletonModule.js";
+import SkeletonModule from "../SyncModules/objects/SkeletonModule.js";
 import ViewCore from "./ViewCore.js";
 import { AxesHelper, SkeletonHelper, Bone, Group } from '../three/three.module.js';
 import ViewTypes from "./ViewTypes.js";

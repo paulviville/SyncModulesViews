@@ -1,4 +1,4 @@
-import TransformModule from "../SyncModules/TransformModule.js";
+import TransformModule from "../SyncModules/objects/TransformModule.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";
 import { AxesHelper } from '../three/three.module.js';
@@ -34,7 +34,7 @@ export default class TransformView extends ViewCore {
 		);
 	}
 
-	/** @param {import( "../SyncModules/TransformModule.js" ).Transform} transform */
+	/** @param {import( "../SyncModules/objects/TransformModule.js" ).Transform} transform */
 	#updateTransform ( transform ) {
 		const { translation, rotation, scale } = transform;
 		if ( translation )

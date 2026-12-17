@@ -1,4 +1,4 @@
-import BezierCurveModule from "../SyncModules/BezierCurveModule.js";
+import BezierCurveModule from "../SyncModules/objects/BezierCurveModule.js";
 import PointsView from "./PointsView.js";
 import { Vector3, Group, BufferGeometry, LineBasicMaterial, Line } from "../three/three.module.js";
 import ViewTypes from "./ViewTypes.js";

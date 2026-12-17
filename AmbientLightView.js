@@ -1,4 +1,4 @@
-import AmbientLightModule from "../SyncModules/AmbientLightModule.js";
+import AmbientLightModule from "../SyncModules/lights/AmbientLightModule.js";
 import LightView from "./LightView.js";
 import ViewTypes from "./ViewTypes.js";
 import { AmbientLight } from "../three/three.module.js";

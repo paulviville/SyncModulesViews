@@ -1,4 +1,4 @@
-import ImageModule from "../SyncModules/ImageModule.js";
+import ImageModule from "../SyncModules/objects/ImageModule.js";
 import ObjectView from "./ObjectView.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";

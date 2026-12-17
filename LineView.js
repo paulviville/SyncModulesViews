@@ -1,4 +1,4 @@
-import LineModule from "../SyncModules/LineModule.js";
+import LineModule from "../SyncModules/legacy/LineModule.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";
 import { Vector3, BufferGeometry, LineBasicMaterial, Line } from "../three/three.module.js";

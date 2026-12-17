@@ -1,4 +1,4 @@
-import CameraModule from "../SyncModules/CameraModule.js";
+import CameraModule from "../SyncModules/legacy/CameraModule.js";
 import TransformView from "./TransformView.js";
 import ViewTypes from "./ViewTypes.js";
 import { CameraHelper, PerspectiveCamera } from "../three/three.module.js";
@@ -30,7 +30,7 @@ export default class CameraView extends TransformView {
 		);
 	}
 
-	/** @param {import( "../SyncModules/CameraModule.js" ).Camera} camera */
+	/** @param {import( "../SyncModules/legacy/CameraModule.js" ).Camera} camera */
 	#updateCamera ( camera ) {
 		const { fov, aspect, near, far } = camera;
 		const helperCamera = this.#cameraHelper.camera;

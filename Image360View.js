@@ -1,4 +1,4 @@
-import Image360Module from "../SyncModules/Image360Module.js";
+import Image360Module from "../SyncModules/objects/Image360Module.js";
 import ObjectView from "./ObjectView.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";

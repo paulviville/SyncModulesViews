@@ -1,4 +1,4 @@
-import BezierPatchModule from "../SyncModules/BezierPatchModule.js";
+import BezierPatchModule from "../SyncModules/objects/BezierPatchModule.js";
 import PointsView from "./PointsView.js";
 import { Vector3, Group, BufferGeometry, MeshLambertMaterial, LineBasicMaterial, DoubleSide, Line, PlaneGeometry, Mesh } from "../three/three.module.js";
 import ViewTypes from "./ViewTypes.js";

@@ -1,4 +1,4 @@
-import OCameraModule from "../SyncModules/OCameraModule.js";
+import OCameraModule from "../SyncModules/objects/OCameraModule.js";
 import ObjectView from "./ObjectView.js";
 import ViewTypes from "./ViewTypes.js";
 import { CameraHelper, PerspectiveCamera } from "../three/three.module.js";
@@ -37,7 +37,7 @@ export default class OCameraView extends ObjectView {
 		);
 	}
 
-	/** @param {import( "../SyncModules/OCameraModule.js" ).Camera} camera */
+	/** @param {import( "../SyncModules/objects/OCameraModule.js" ).Camera} camera */
 	#updateCamera ( camera ) {
 		if ( this.#hasMatrices ) {
 			return;
@@ -59,7 +59,7 @@ export default class OCameraView extends ObjectView {
 
 	/**
 	 * The helper is a child of this view: its matrix is the camera placement in the parent space.
-	 * @param {import( "../SyncModules/OCameraModule.js" ).CameraMatrices} matrices
+	 * @param {import( "../SyncModules/objects/OCameraModule.js" ).CameraMatrices} matrices
 	 */
 	#updateMatrix ( matrices ) {
 		const { view, projection } = matrices;

@@ -1,4 +1,4 @@
-import PositionalAudioModule from "../SyncModules/PositionalAudioModule.js";
+import PositionalAudioModule from "../SyncModules/audio/PositionalAudioModule.js";
 import AudioView from "./AudioView.js";
 import ViewTypes from "./ViewTypes.js";
 import { PositionalAudio } from "../three/three.module.js";
@@ -87,7 +87,7 @@ export default class PositionalAudioView extends AudioView {
 		this.audio.setDistanceModel( distanceModel );
 	}
 
-	/** @param {import( "../SyncModules/PositionalAudioModule.js" ).DirectionalCone} cone */
+	/** @param {import( "../SyncModules/audio/PositionalAudioModule.js" ).DirectionalCone} cone */
 	#setDirectionalCone ( { innerAngle, outerAngle, outerGain } ) {
 		this.audio.setDirectionalCone( innerAngle, outerAngle, outerGain );
 

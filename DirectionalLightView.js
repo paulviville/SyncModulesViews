@@ -1,4 +1,4 @@
-import DirectionalLightModule from "../SyncModules/DirectionalLightModule.js";
+import DirectionalLightModule from "../SyncModules/lights/DirectionalLightModule.js";
 import LightView from "./LightView.js";
 import ViewTypes from "./ViewTypes.js";
 import { DirectionalLight, DirectionalLightHelper, Matrix4 } from "../three/three.module.js";

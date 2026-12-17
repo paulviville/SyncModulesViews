@@ -2,9 +2,9 @@ import { GLTFLoader } from "../../three/loaders/GLTFLoader.js";
 import { DRACOLoader } from "../../three/loaders/DRACOLoader.js";
 import { GLTFExporter } from "../../three/exporters/GLTFExporter.js";
 import { Vector3, Matrix4, Quaternion } from "../../three/three.module.js";
-import { SceneGraph } from "../../SyncModules/GLTFModule.js";
+import { SceneGraph } from "../../SyncModules/objects/GLTFModule.js";
 import uuid from "../../SyncModules/Core/uuid.js";
-// import { SceneNode } from "../../SyncModules/GLTFModule.js";
+// import { SceneNode } from "../../SyncModules/objects/GLTFModule.js";
 
 /// resolved from this file, not from the page
 const DRACO_PATH = new URL( "../../three/loaders/DracoUtils/", import.meta.url ).href;

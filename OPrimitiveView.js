@@ -1,4 +1,4 @@
-import OPrimitiveModule from "../SyncModules/OPrimitiveModule.js";
+import OPrimitiveModule from "../SyncModules/objects/OPrimitiveModule.js";
 import { ConeGeometry, BoxGeometry, Mesh, MeshPhongMaterial, CapsuleGeometry, PlaneGeometry, SphereGeometry, CylinderGeometry } from "../three/three.module.js";
 import ObjectView from "./ObjectView.js";
 import ViewTypes from "./ViewTypes.js";

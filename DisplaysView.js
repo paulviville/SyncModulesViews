@@ -1,4 +1,4 @@
-import DisplaysModule from "../SyncModules/DisplaysModule.js";
+import DisplaysModule from "../SyncModules/objects/DisplaysModule.js";
 import ObjectView from "./ObjectView.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";
@@ -41,7 +41,7 @@ export default class DisplaysView extends ObjectView {
 		);
 	}
 
-	/** @param {import( "../SyncModules/DisplaysModule.js" ).DisplayGeometry[]} geometries */
+	/** @param {import( "../SyncModules/objects/DisplaysModule.js" ).DisplayGeometry[]} geometries */
 	#setGeometries ( geometries ) {
 		this.#clearGeometries( );
 

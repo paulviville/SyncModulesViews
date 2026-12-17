@@ -1,4 +1,4 @@
-import TextLogModule from "../SyncModules/TextLogModule.js";
+import TextLogModule from "../SyncModules/values/TextLogModule.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";
 

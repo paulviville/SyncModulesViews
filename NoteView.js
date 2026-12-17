@@ -1,4 +1,4 @@
-import NoteModule from "../SyncModules/NoteModule.js";
+import NoteModule from "../SyncModules/values/NoteModule.js";
 import ObjectView from "./ObjectView.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";

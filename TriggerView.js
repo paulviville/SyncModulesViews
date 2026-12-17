@@ -1,5 +1,5 @@
 import { Box3, Box3Helper } from "../three/three.module.js";
-import TriggerModule from "../SyncModules/TriggerModule.js";
+import TriggerModule from "../SyncModules/values/TriggerModule.js";
 import ViewCore from "./ViewCore.js";
 import ViewTypes from "./ViewTypes.js";
 

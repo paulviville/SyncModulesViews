@@ -1,4 +1,4 @@
-import AudioModule from "../SyncModules/AudioModule.js";
+import AudioModule from "../SyncModules/audio/AudioModule.js";
 import ObjectView from "./ObjectView.js";
 import ViewTypes from "./ViewTypes.js";
 import { Audio, AudioListener } from "../three/three.module.js";
@@ -77,7 +77,7 @@ export default class AudioView extends ObjectView {
 		);
 	}
 
-	/** @param {import( "../SyncModules/AudioModule.js" ).AudioData} [file] */
+	/** @param {import( "../SyncModules/audio/AudioModule.js" ).AudioData} [file] */
 	async #setData ( file ) {
 		const request = ++this.#dataRequest;
 		this.#stop( );

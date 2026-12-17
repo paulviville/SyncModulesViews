@@ -28,7 +28,7 @@ const LIGHT_TYPES = {
  * @typedef {Object} ImportNode - visible part of the glTF scene graph, one module each
  * @property {number} [node] - glTF node index, undefined for lights split from their node
  * @property {string} name
- * @property {import( "../../SyncModules/TransformModule.js" ).Transform} transform
+ * @property {import( "../../SyncModules/objects/TransformModule.js" ).Transform} transform
  * @property {boolean} mesh - the node has a mesh
  * @property {Object} [light] - KHR_lights_punctual light, the module is a light
  * @property {ImportNode[]} children
@@ -95,10 +95,10 @@ export default class GLBImportController {
 	 * Whole file in one MeshModule ( synced ).
 	 * @param {ImportFile} file
 	 * @param {Object} [options]
-	 * @param {import( "../../SyncModules/MeshModule.js" ).default} [options.module] - created if omitted
-	 * @param {import( "../../SyncModules/ObjectModule.js" ).default} [options.parent] - for a created module
+	 * @param {import( "../../SyncModules/objects/MeshModule.js" ).default} [options.module] - created if omitted
+	 * @param {import( "../../SyncModules/objects/ObjectModule.js" ).default} [options.parent] - for a created module
 	 * @param {string} [options.label] - for a created module, file name if omitted
-	 * @returns {Promise<import( "../../SyncModules/MeshModule.js" ).default>}
+	 * @returns {Promise<import( "../../SyncModules/objects/MeshModule.js" ).default>}
 	 */
 	async importAsMesh ( file, { module, parent, label } = { } ) {
 		const data = await GLBImportController.#toDataURL( file.buffer );
@@ -117,9 +117,9 @@ export default class GLBImportController {
 	 * glb are written.
 	 * @param {ImportFile} file
 	 * @param {Object} [options]
-	 * @param {import( "../../SyncModules/ObjectModule.js" ).default} [options.parent]
+	 * @param {import( "../../SyncModules/objects/ObjectModule.js" ).default} [options.parent]
 	 * @param {string} [options.label] - root label, file name if omitted
-	 * @returns {Promise<import( "../../SyncModules/ObjectModule.js" ).default>} root
+	 * @returns {Promise<import( "../../SyncModules/objects/ObjectModule.js" ).default>} root
 	 */
 	async importSplit ( file, { parent, label } = { } ) {
 		const bytes = new Uint8Array( file.buffer );
@@ -166,7 +166,7 @@ export default class GLBImportController {
 	 * @param {WebIO} io
 	 * @param {Object} source - gltf-transform Document of the file
 	 * @param {string} fileName
-	 * @returns {Promise<import( "../../SyncModules/ObjectModule.js" ).default>}
+	 * @returns {Promise<import( "../../SyncModules/objects/ObjectModule.js" ).default>}
 	 */
 	async #createModule ( node, io, source, fileName ) {
 		const type = node.light ? LIGHT_TYPES[ node.light.type ] : node.mesh ? "MeshModule" : "ObjectModule";
@@ -273,7 +273,7 @@ export default class GLBImportController {
 	/**
 	 * Light parameters, glTF -> modules ( synced ). Intensities are in the same units
 	 * ( candela, lux ) as three.js lights.
-	 * @param {import( "../../SyncModules/LightModule.js" ).default} module
+	 * @param {import( "../../SyncModules/lights/LightModule.js" ).default} module
 	 * @param {Object} light - from #lightData
 	 */
 	static #setLight ( module, light ) {

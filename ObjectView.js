@@ -1,4 +1,4 @@
-import ObjectModule from "../SyncModules/ObjectModule.js";
+import ObjectModule from "../SyncModules/objects/ObjectModule.js";
 import TransformView from "./TransformView.js";
 import ViewTypes from "./ViewTypes.js";
 
